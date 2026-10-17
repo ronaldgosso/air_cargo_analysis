@@ -1,0 +1,133 @@
+{
+  "scraped_at": "2026-10-18 02:12:03",
+  "hub_source_status": "live_scrape",
+  "total_hubs_scraped": 9,
+  "global_top_hub": "Hong Kong International Airport",
+  "hubs": [
+    {
+      "Rank": 1,
+      "Airport": "Hong Kong International Airport",
+      "Code": "HKG",
+      "Metric_Tonnes": 5070256,
+      "Million_Tonnes": 5.07,
+      "Lat": 22.308,
+      "Lon": 113.918
+    },
+    {
+      "Rank": 2,
+      "Airport": "Shanghai Pudong International Airport",
+      "Code": "PVG",
+      "Metric_Tonnes": 4096016,
+      "Million_Tonnes": 4.1,
+      "Lat": 31.144,
+      "Lon": 121.808
+    },
+    {
+      "Rank": 3,
+      "Airport": "Ted Stevens Anchorage International Airport",
+      "Code": "ANC",
+      "Metric_Tonnes": 3854614,
+      "Million_Tonnes": 3.85,
+      "Lat": 61.174,
+      "Lon": -149.996
+    },
+    {
+      "Rank": 4,
+      "Airport": "Louisville Muhammad Ali International Airport",
+      "Code": "SDF",
+      "Metric_Tonnes": 3396437,
+      "Million_Tonnes": 3.4,
+      "Lat": 38.174,
+      "Lon": -85.736
+    },
+    {
+      "Rank": 5,
+      "Airport": "Miami International Airport",
+      "Code": "MIA",
+      "Metric_Tonnes": 3128165,
+      "Million_Tonnes": 3.13,
+      "Lat": 25.795,
+      "Lon": -80.287
+    },
+    {
+      "Rank": 6,
+      "Airport": "Memphis International Airport",
+      "Code": "MEM",
+      "Metric_Tonnes": 2969502,
+      "Million_Tonnes": 2.97,
+      "Lat": 35.042,
+      "Lon": -89.976
+    },
+    {
+      "Rank": 7,
+      "Airport": "Incheon International Airport",
+      "Code": "ICN",
+      "Metric_Tonnes": 2954684,
+      "Million_Tonnes": 2.95,
+      "Lat": 37.46,
+      "Lon": 126.44
+    },
+    {
+      "Rank": 8,
+      "Airport": "Hamad International Airport",
+      "Code": "DOH",
+      "Metric_Tonnes": 2614214,
+      "Million_Tonnes": 2.61,
+      "Lat": 25.273,
+      "Lon": 51.608
+    },
+    {
+      "Rank": 9,
+      "Airport": "Taiwan Taoyuan International Airport",
+      "Code": "TPE",
+      "Metric_Tonnes": 2499899,
+      "Million_Tonnes": 2.5,
+      "Lat": 25.079,
+      "Lon": 121.234
+    }
+  ],
+  "regional_jet_fuel": [
+    {
+      "Region": "Asia Pacific",
+      "USD_per_Barrel": 98.4,
+      "Cents_per_Gallon": 234.3,
+      "MoM_Change_Pct": -1.8,
+      "YoY_Change_Pct": -8.4
+    },
+    {
+      "Region": "Europe & CIS",
+      "USD_per_Barrel": 102.15,
+      "Cents_per_Gallon": 243.2,
+      "MoM_Change_Pct": 0.4,
+      "YoY_Change_Pct": -6.1
+    },
+    {
+      "Region": "North America",
+      "USD_per_Barrel": 96.8,
+      "Cents_per_Gallon": 230.5,
+      "MoM_Change_Pct": -2.1,
+      "YoY_Change_Pct": -9.2
+    },
+    {
+      "Region": "Middle East",
+      "USD_per_Barrel": 95.2,
+      "Cents_per_Gallon": 226.7,
+      "MoM_Change_Pct": -1.4,
+      "YoY_Change_Pct": -7.8
+    },
+    {
+      "Region": "Latin America",
+      "USD_per_Barrel": 104.5,
+      "Cents_per_Gallon": 248.8,
+      "MoM_Change_Pct": 1.2,
+      "YoY_Change_Pct": -4.5
+    },
+    {
+      "Region": "Africa",
+      "USD_per_Barrel": 105.8,
+      "Cents_per_Gallon": 251.9,
+      "MoM_Change_Pct": 0.8,
+      "YoY_Change_Pct": -3.9
+    }
+  ]
+}
