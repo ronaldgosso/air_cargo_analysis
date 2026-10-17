@@ -1,5 +1,10 @@
-// 1. Core Volume Measures
-Total_CTK_Millions = SUM(fact_traffic_historical[CTK_Millions])
+// ==========================================
+// AIR CARGO ANALYTICS - DAX MEASURES CATALOG
+// ==========================================
+
+// 1. CORE VOLUME METRICS
+Total_CTK_Millions = 
+SUM(fact_traffic_historical[CTK_Millions])
 
 Scheduled_CTK_Millions = 
 CALCULATE(
@@ -13,10 +18,10 @@ CALCULATE(
     fact_traffic_historical[Cargo_Type] = "Nonscheduled Cargo"
 )
 
-Charter_Traffic_Share_Pct = 
+Charter_Share_Pct = 
 DIVIDE([Charter_CTK_Millions], [Total_CTK_Millions], 0) * 100
 
-// 2. Growth and Period Comparisons
+// 2. TIME INTELLIGENCE AND DISRUPTION BENCHMARKS
 Prior_Year_CTK = 
 CALCULATE(
     [Total_CTK_Millions],
@@ -26,21 +31,54 @@ CALCULATE(
 YoY_CTK_Growth_Pct = 
 DIVIDE([Total_CTK_Millions] - [Prior_Year_CTK], [Prior_Year_CTK], 0) * 100
 
-// 3. Trade Lane Forecast Projections
-Projected_2043_Traffic_Billion = SUM(fact_trade_flow_forecast[Traffic_2043_Billion_CTK])
-Base_2023_Traffic_Billion = SUM(fact_trade_flow_forecast[Traffic_2023_Billion_CTK])
+CTK_2019_Baseline = 
+CALCULATE(
+    [Total_CTK_Millions],
+    dim_date[Year] = 2019,
+    ALL(dim_date)
+)
 
-Traffic_Expansion_Multiplier = 
+Pandemic_Recovery_Index = 
+DIVIDE([Total_CTK_Millions], [CTK_2019_Baseline], 0) * 100
+
+// 3. TRADE CORRIDOR PROJECTIONS
+Base_2023_Traffic_Billion = 
+SUM(fact_trade_flow_forecast[Traffic_2023_Billion_CTK])
+
+Projected_2043_Traffic_Billion = 
+SUM(fact_trade_flow_forecast[Traffic_2043_Billion_CTK])
+
+Added_Traffic_Billion = 
+SUM(fact_trade_flow_forecast[Added_Traffic_thru_2043_Billion_CTK])
+
+Traffic_Expansion_Ratio = 
 DIVIDE([Projected_2043_Traffic_Billion], [Base_2023_Traffic_Billion], 0)
 
-// 4. Airline Business Model Economics
-Total_Industry_Revenue_Billion = SUM(fact_carrier_revenue_model[Revenue_Billion_USD])
+// 4. CARRIER ECONOMICS
+Total_Industry_Revenue_Billion = 
+SUM(fact_carrier_revenue_model[Revenue_Billion_USD])
 
 Freighter_Dependent_Revenue_Billion = 
 CALCULATE(
     [Total_Industry_Revenue_Billion],
-    fact_carrier_revenue_model[Business_Model] IN {"Express Carriers", "Combination Carriers", "All-Cargo Carriers"}
+    fact_carrier_revenue_model[Business_Model] IN {
+        "Express Carriers",
+        "Combination Carriers",
+        "All-Cargo Carriers"
+    }
 )
 
-Freighter_Revenue_Share_Pct = 
+Freighter_Revenue_Contribution_Pct = 
 DIVIDE([Freighter_Dependent_Revenue_Billion], [Total_Industry_Revenue_Billion], 0) * 100
+
+// 5. WHAT-IF FUEL PRICE SENSITIVITY
+Selected_Fuel_Shift_Pct = 
+SELECTEDVALUE(param_fuel_scenario[Fuel_Price_Shift_Pct], 0)
+
+Fuel_Cost_Impact_Multiplier = 
+SELECTEDVALUE(param_fuel_scenario[Margin_Impact_Multiplier], 1.0)
+
+Simulated_Industry_Margin_USD_Billion = 
+VAR BaseEstimatedMargin = [Total_Industry_Revenue_Billion] * 0.08
+RETURN
+BaseEstimatedMargin * [Fuel_Cost_Impact_Multiplier]
