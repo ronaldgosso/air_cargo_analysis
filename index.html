@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Air Cargo Intelligence | Executive BI Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">BI</div>
+        <div class="brand-info">
+          <h2>AirCargo BI</h2>
+          <span class="subtext">Boeing WACF / JATM Model</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="tab-overview" id="nav-overview">
+          <span class="nav-label">1. Global Overview</span>
+          <span class="nav-hint">2013-2023 Traffic</span>
+        </button>
+        <button class="nav-item" data-tab="tab-corridors" id="nav-corridors">
+          <span class="nav-label">2. Trade Corridors</span>
+          <span class="nav-hint">20-Year Forecast</span>
+        </button>
+        <button class="nav-item" data-tab="tab-carriers" id="nav-carriers">
+          <span class="nav-label">3. Carrier Economics</span>
+          <span class="nav-hint">Yield & Fleet</span>
+        </button>
+        <button class="nav-item" data-tab="tab-simulator" id="nav-simulator">
+          <span class="nav-label">4. What-If Simulator</span>
+          <span class="nav-hint">Fuel Price Shift</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="research-attribution">
+          <span class="attr-title">Data Grounding</span>
+          <p>Boeing WACF 2024-2043</p>
+          <p>Journal of Air Transport Mgmt (2020)</p>
+        </div>
+        <a href="https://github.com/ronaldgosso/powerBI" target="_blank" class="github-link" id="github-repo-link">
+          GitHub Repository
+        </a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-titles">
+          <h1 id="page-title">Global Overview & Traffic Resilience</h1>
+          <p class="header-subtitle" id="page-subtitle">Historical air cargo performance across macroeconomic shocks (2013-2023)</p>
+        </div>
+        <div class="header-actions">
+          <div class="filter-group" id="region-filter-wrapper">
+            <label for="region-select">Region Filter</label>
+            <select id="region-select" class="control-select">
+              <option value="ALL">All Regions (Global)</option>
+              <option value="Asia Pacific">Asia Pacific</option>
+              <option value="North America">North America</option>
+              <option value="Europe">Europe</option>
+              <option value="Middle East">Middle East</option>
+              <option value="Latin America">Latin America</option>
+              <option value="Africa">Africa</option>
+              <option value="Russia & Central Asia">Russia & Central Asia</option>
+              <option value="South Asia">South Asia</option>
+            </select>
+          </div>
+          <div class="live-status">
+            <span class="status-dot"></span>
+            <span>Star Schema Live</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="tab-pane active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-title">2023 Total Volume</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="kpi-total-ctk">264.0B</span>
+              <span class="kpi-unit">CTK</span>
+            </div>
+            <span class="kpi-foot" id="kpi-total-foot">-0.9% vs 2022 normalized</span>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-title">Scheduled Cargo Share</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="kpi-sched-share">86.9%</span>
+              <span class="kpi-unit">229.5B CTK</span>
+            </div>
+            <span class="kpi-foot">Baseline network traffic</span>
+          </div>
+
+          <div class="kpi-card highlight-amber">
+            <span class="kpi-title">2021 Disruption Peak</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value">284.6B</span>
+              <span class="kpi-unit">CTK</span>
+            </div>
+            <span class="kpi-foot">+14.7% charter capacity surge</span>
+          </div>
+
+          <div class="kpi-card highlight-cyan">
+            <span class="kpi-title">2019 Recovery Index</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="kpi-recovery-idx">100.3%</span>
+              <span class="kpi-unit">Baseline</span>
+            </div>
+            <span class="kpi-foot">Full pre-pandemic volume restored</span>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card card-span-8">
+            <div class="card-header">
+              <div>
+                <h3>Global Air Cargo Traffic Trajectory (2013-2023)</h3>
+                <span class="card-caption">Cargo Tonne-Kilometers in Millions split by Scheduled vs Nonscheduled Charter</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chart-historical-traffic"></canvas>
+            </div>
+          </div>
+
+          <div class="card card-span-4">
+            <div class="card-header">
+              <div>
+                <h3>2023 Regional Domicile Share</h3>
+                <span class="card-caption">Distribution of global CTKs by operating region</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chart-regional-distribution"></canvas>
+            </div>
+          </div>
+
+          <div class="card card-span-12">
+            <div class="card-header">
+              <div>
+                <h3>Regional Traffic Development Data Table</h3>
+                <span class="card-caption">Direct extracts from Boeing WACF Appendix (Millions of CTKs)</span>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table" id="table-historical">
+                <thead>
+                  <tr>
+                    <th>Region</th>
+                    <th>2013 Total</th>
+                    <th>2019 (Pre-Crisis)</th>
+                    <th>2020 (Belly Shock)</th>
+                    <th>2021 (Charter Peak)</th>
+                    <th>2023 Total</th>
+                    <th>10-Year CAGR</th>
+                  </tr>
+                </thead>
+                <tbody id="table-historical-body">
+                  <!-- Populated by app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CORRIDORS -->
+      <section id="tab-corridors" class="tab-pane">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-title">Largest Trade Corridor</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value">55.4B</span>
+              <span class="kpi-unit">CTK</span>
+            </div>
+            <span class="kpi-foot">East Asia - North America (21% global)</span>
+          </div>
+
+          <div class="kpi-card highlight-cyan">
+            <span class="kpi-title">Fastest Growing Corridors</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value">7.0%</span>
+              <span class="kpi-unit">CAGR</span>
+            </div>
+            <span class="kpi-foot">Domestic India & South Asia - East Asia</span>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-title">Projected 2043 Total Flow</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value">468.5B</span>
+              <span class="kpi-unit">CTK</span>
+            </div>
+            <span class="kpi-foot">+2.1x expansion over 20-year horizon</span>
+          </div>
+
+          <div class="kpi-card highlight-amber">
+            <span class="kpi-title">Transpacific Directional Ratio</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value">1.94 : 1</span>
+              <span class="kpi-unit">Ratio</span>
+            </div>
+            <span class="kpi-foot">Eastbound volume vs Westbound return</span>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card card-span-6">
+            <div class="card-header">
+              <div>
+                <h3>20-Year Growth Rate by Corridor (2024-2043 CAGR)</h3>
+                <span class="card-caption">Projected compound annual growth rate percentage</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chart-corridor-cagr"></canvas>
+            </div>
+          </div>
+
+          <div class="card card-span-6">
+            <div class="card-header">
+              <div>
+                <h3>Traffic Expansion: 2023 Base vs 2043 Forecast</h3>
+                <span class="card-caption">Billion Cargo Tonne-Kilometers by Corridor</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chart-corridor-volume"></canvas>
+            </div>
+          </div>
+
+          <div class="card card-span-12">
+            <div class="card-header">
+              <div>
+                <h3>Commodity Imbalance on Major Trade Lanes</h3>
+                <span class="card-caption">Directional commodity mix illustrating freight density and backhaul disparity</span>
+              </div>
+            </div>
+            <div class="chart-wrapper-tall">
+              <canvas id="chart-commodity-split"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CARRIER ECONOMICS & FLEET -->
+      <section id="tab-carriers" class="tab-pane">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-title">Industry Cargo Revenues (2023)</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value">$144.0B</span>
+              <span class="kpi-unit">USD</span>
+            </div>
+            <span class="kpi-foot">Global commercial air freight earnings</span>
+          </div>
+
+          <div class="kpi-card highlight-cyan">
+            <span class="kpi-title">Express Revenue Dominance</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value">48.0%</span>
+              <span class="kpi-unit">$69.1B</span>
+            </div>
+            <span class="kpi-foot">Captured on only 18% of traffic volume</span>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-title">Express Yield Premium</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value">$1.45</span>
+              <span class="kpi-unit">/ CTK</span>
+            </div>
+            <span class="kpi-foot">3.7x higher than combination carrier yield</span>
+          </div>
+
+          <div class="kpi-card highlight-amber">
+            <span class="kpi-title">20-Year Freighter Deliveries</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value">2,845</span>
+              <span class="kpi-unit">Aircraft</span>
+            </div>
+            <span class="kpi-foot">66% fleet growth to 3,900 airplanes in 2043</span>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card card-span-4">
+            <div class="card-header">
+              <div>
+                <h3>Revenue Split by Airline Model</h3>
+                <span class="card-caption">Proportion of $144B industry revenues</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chart-revenue-split"></canvas>
+            </div>
+          </div>
+
+          <div class="card card-span-4">
+            <div class="card-header">
+              <div>
+                <h3>Average Yield per CTK ($ USD)</h3>
+                <span class="card-caption">Pricing power across operational business models</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chart-yield-comparison"></canvas>
+            </div>
+          </div>
+
+          <div class="card card-span-4">
+            <div class="card-header">
+              <div>
+                <h3>Freighter Deliveries by Segment (2024-2043)</h3>
+                <span class="card-caption">2,845 total new & converted aircraft</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chart-fleet-deliveries"></canvas>
+            </div>
+          </div>
+
+          <div class="card card-span-12">
+            <div class="card-header">
+              <div>
+                <h3>Fleet Delivery Dynamics by Region</h3>
+                <span class="card-caption">Boeing commercial fleet delivery projection breakdown</span>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Geographic Region</th>
+                    <th>Projected Deliveries</th>
+                    <th>Share of Global Demand</th>
+                    <th>Dominant Aircraft Segment</th>
+                    <th>Core Strategic Driver</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Asia Pacific</td>
+                    <td>980</td>
+                    <td>34.4%</td>
+                    <td>Large Widebody (>80t) & Standard</td>
+                    <td>Cross-border e-commerce and regional supply chain diversification</td>
+                  </tr>
+                  <tr>
+                    <td>North America</td>
+                    <td>955</td>
+                    <td>33.6%</td>
+                    <td>Standard Body (<40t) & Medium</td>
+                    <td>Fleet modernization (>70% replacing aging freighters) & domestic express</td>
+                  </tr>
+                  <tr>
+                    <td>Eurasia (Europe, Russia, Central Asia)</td>
+                    <td>505</td>
+                    <td>17.8%</td>
+                    <td>Medium & Large Widebody</td>
+                    <td>East-West transcontinental transit and automotive components</td>
+                  </tr>
+                  <tr>
+                    <td>Middle East & Africa</td>
+                    <td>245</td>
+                    <td>8.6%</td>
+                    <td>Large Widebody</td>
+                    <td>Global sixth-freedom hub connectivity connecting Asia and Europe/Africa</td>
+                  </tr>
+                  <tr>
+                    <td>Latin America</td>
+                    <td>160</td>
+                    <td>5.6%</td>
+                    <td>Standard & Medium Widebody</td>
+                    <td>Perishable exports to North America via Miami gateway</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SENSITIVITY SIMULATOR -->
+      <section id="tab-simulator" class="tab-pane">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-title">Selected Fuel Price Shift</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="sim-fuel-shift">+0%</span>
+              <span class="kpi-unit">Baseline</span>
+            </div>
+            <span class="kpi-foot">Direct fuel variance factor</span>
+          </div>
+
+          <div class="kpi-card highlight-amber">
+            <span class="kpi-title">Margin Impact Multiplier</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="sim-margin-mult">1.00x</span>
+              <span class="kpi-unit">Factor</span>
+            </div>
+            <span class="kpi-foot">Fuel represents ~35% of airline OPEX</span>
+          </div>
+
+          <div class="kpi-card highlight-cyan">
+            <span class="kpi-title">Simulated Industry Margin</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="sim-margin-val">$11.52B</span>
+              <span class="kpi-unit">USD</span>
+            </div>
+            <span class="kpi-foot" id="sim-margin-foot">8.0% baseline operating margin</span>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-title">Required Surcharge Offset</span>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="sim-surcharge-offset">$0.00</span>
+              <span class="kpi-unit">/ kg</span>
+            </div>
+            <span class="kpi-foot">Surcharge required to protect operating margin</span>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card card-span-5">
+            <div class="card-header">
+              <div>
+                <h3>What-If Simulation Controls</h3>
+                <span class="card-caption">Adjust fuel parameters to simulate operational margin pressure</span>
+              </div>
+            </div>
+            <div class="simulator-controls">
+              <div class="control-box">
+                <label for="fuel-slider">Jet Fuel Price Variance: <span id="slider-val" class="slider-display">+0%</span></label>
+                <input type="range" id="fuel-slider" min="-30" max="50" step="5" value="0" class="slider-input">
+                <div class="slider-labels">
+                  <span>-30%</span>
+                  <span>-15%</span>
+                  <span>0% (Base)</span>
+                  <span>+25%</span>
+                  <span>+50%</span>
+                </div>
+              </div>
+
+              <div class="simulator-callout">
+                <h4>Economic Mechanics</h4>
+                <p>Air cargo carriers operate with typical profit margins between 6% and 10%. Because jet fuel constitutes thirty-five to forty percent of long-haul operational expenses, unhedged fuel spikes create immediate margin compression unless compensated by indexed fuel surcharges (FSC).</p>
+              </div>
+
+              <div class="scenario-buttons">
+                <button class="btn-scenario" data-val="-20">Downside (-20% Fuel)</button>
+                <button class="btn-scenario" data-val="0">Baseline (Current)</button>
+                <button class="btn-scenario" data-val="25">Disruption (+25% Fuel)</button>
+                <button class="btn-scenario" data-val="50">Severe Spike (+50% Fuel)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-span-7">
+            <div class="card-header">
+              <div>
+                <h3>Simulated Operating Margin Curve ($ Billions)</h3>
+                <span class="card-caption">Total industry margin response across fuel variance thresholds</span>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="chart-sensitivity-curve"></canvas>
+            </div>
+          </div>
+
+          <div class="card card-span-12">
+            <div class="card-header">
+              <div>
+                <h3>Strategic Risk Matrix by Trade Flow</h3>
+                <span class="card-caption">Macroeconomic vulnerabilities and operational exposure identified in Boeing WACF</span>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Trade Corridor</th>
+                    <th>Primary Operational Risk</th>
+                    <th>Vulnerability Level</th>
+                    <th>Fuel Sensitivity Exposure</th>
+                    <th>Mitigation Strategy</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>East Asia - North America</td>
+                    <td>Geopolitical trade tariffs and directional backhaul imbalance</td>
+                    <td><span class="badge badge-high">High</span></td>
+                    <td>High (transpacific 12-hour flights)</td>
+                    <td>Route optimization via Anchorage (ANC) and Southeast Asia sourcing hubs</td>
+                  </tr>
+                  <tr>
+                    <td>East Asia - Europe</td>
+                    <td>Russia airspace overflight closures and Red Sea shipping rerouting</td>
+                    <td><span class="badge badge-high">High</span></td>
+                    <td>Very High (+2-3 hours flight time around closed airspace)</td>
+                    <td>Sixth-freedom intermediate stops in Middle East transit hubs</td>
+                  </tr>
+                  <tr>
+                    <td>Europe - North America</td>
+                    <td>Passenger belly hold capacity overhang during peak summer</td>
+                    <td><span class="badge badge-medium">Medium</span></td>
+                    <td>Medium (shorter stage lengths)</td>
+                    <td>Focus dedicated freighters on hazardous materials and heavy machinery</td>
+                  </tr>
+                  <tr>
+                    <td>Domestic India</td>
+                    <td>Logistics surface infrastructure friction and cargo airport congestion</td>
+                    <td><span class="badge badge-low">Moderate</span></td>
+                    <td>Moderate</td>
+                    <td>Expansion of dedicated cargo terminals and standard-body conversions</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
