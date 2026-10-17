@@ -1,0 +1,177 @@
+Year,Region,Cargo_Type,CTK_Millions
+2013,Africa,Scheduled Cargo,3045
+2013,Africa,Nonscheduled Cargo,98
+2014,Africa,Scheduled Cargo,3279
+2014,Africa,Nonscheduled Cargo,125
+2015,Africa,Scheduled Cargo,3289
+2015,Africa,Nonscheduled Cargo,142
+2016,Africa,Scheduled Cargo,3395
+2016,Africa,Nonscheduled Cargo,139
+2017,Africa,Scheduled Cargo,4245
+2017,Africa,Nonscheduled Cargo,179
+2018,Africa,Scheduled Cargo,4203
+2018,Africa,Nonscheduled Cargo,194
+2019,Africa,Scheduled Cargo,4406
+2019,Africa,Nonscheduled Cargo,210
+2020,Africa,Scheduled Cargo,3825
+2020,Africa,Nonscheduled Cargo,744
+2021,Africa,Scheduled Cargo,5034
+2021,Africa,Nonscheduled Cargo,900
+2022,Africa,Scheduled Cargo,5401
+2022,Africa,Nonscheduled Cargo,891
+2023,Africa,Scheduled Cargo,5445
+2023,Africa,Nonscheduled Cargo,397
+2013,Asia Pacific,Scheduled Cargo,71928
+2013,Asia Pacific,Nonscheduled Cargo,790
+2014,Asia Pacific,Scheduled Cargo,77942
+2014,Asia Pacific,Nonscheduled Cargo,590
+2015,Asia Pacific,Scheduled Cargo,79679
+2015,Asia Pacific,Nonscheduled Cargo,845
+2016,Asia Pacific,Scheduled Cargo,81832
+2016,Asia Pacific,Nonscheduled Cargo,865
+2017,Asia Pacific,Scheduled Cargo,88381
+2017,Asia Pacific,Nonscheduled Cargo,360
+2018,Asia Pacific,Scheduled Cargo,90688
+2018,Asia Pacific,Nonscheduled Cargo,268
+2019,Asia Pacific,Scheduled Cargo,85357
+2019,Asia Pacific,Nonscheduled Cargo,1020
+2020,Asia Pacific,Scheduled Cargo,69037
+2020,Asia Pacific,Nonscheduled Cargo,5261
+2021,Asia Pacific,Scheduled Cargo,81163
+2021,Asia Pacific,Nonscheduled Cargo,6883
+2022,Asia Pacific,Scheduled Cargo,73904
+2022,Asia Pacific,Nonscheduled Cargo,5924
+2023,Asia Pacific,Scheduled Cargo,80249
+2023,Asia Pacific,Nonscheduled Cargo,1745
+2013,Europe,Scheduled Cargo,42775
+2013,Europe,Nonscheduled Cargo,1371
+2014,Europe,Scheduled Cargo,43691
+2014,Europe,Nonscheduled Cargo,1258
+2015,Europe,Scheduled Cargo,42583
+2015,Europe,Nonscheduled Cargo,1299
+2016,Europe,Scheduled Cargo,44609
+2016,Europe,Nonscheduled Cargo,1569
+2017,Europe,Scheduled Cargo,49430
+2017,Europe,Nonscheduled Cargo,2193
+2018,Europe,Scheduled Cargo,51189
+2018,Europe,Nonscheduled Cargo,3705
+2019,Europe,Scheduled Cargo,51573
+2019,Europe,Nonscheduled Cargo,2583
+2020,Europe,Scheduled Cargo,42768
+2020,Europe,Nonscheduled Cargo,3070
+2021,Europe,Scheduled Cargo,51916
+2021,Europe,Nonscheduled Cargo,3770
+2022,Europe,Scheduled Cargo,48654
+2022,Europe,Nonscheduled Cargo,5427
+2023,Europe,Scheduled Cargo,47991
+2023,Europe,Nonscheduled Cargo,5724
+2013,Latin America,Scheduled Cargo,5687
+2013,Latin America,Nonscheduled Cargo,118
+2014,Latin America,Scheduled Cargo,5811
+2014,Latin America,Nonscheduled Cargo,98
+2015,Latin America,Scheduled Cargo,5893
+2015,Latin America,Nonscheduled Cargo,85
+2016,Latin America,Scheduled Cargo,6061
+2016,Latin America,Nonscheduled Cargo,123
+2017,Latin America,Scheduled Cargo,6384
+2017,Latin America,Nonscheduled Cargo,215
+2018,Latin America,Scheduled Cargo,6966
+2018,Latin America,Nonscheduled Cargo,486
+2019,Latin America,Scheduled Cargo,7041
+2019,Latin America,Nonscheduled Cargo,506
+2020,Latin America,Scheduled Cargo,6471
+2020,Latin America,Nonscheduled Cargo,136
+2021,Latin America,Scheduled Cargo,6004
+2021,Latin America,Nonscheduled Cargo,201
+2022,Latin America,Scheduled Cargo,6880
+2022,Latin America,Nonscheduled Cargo,233
+2023,Latin America,Scheduled Cargo,7259
+2023,Latin America,Nonscheduled Cargo,328
+2013,Middle East,Scheduled Cargo,22841
+2013,Middle East,Nonscheduled Cargo,136
+2014,Middle East,Scheduled Cargo,25211
+2014,Middle East,Nonscheduled Cargo,93
+2015,Middle East,Scheduled Cargo,28463
+2015,Middle East,Nonscheduled Cargo,123
+2016,Middle East,Scheduled Cargo,30764
+2016,Middle East,Nonscheduled Cargo,154
+2017,Middle East,Scheduled Cargo,33638
+2017,Middle East,Nonscheduled Cargo,36
+2018,Middle East,Scheduled Cargo,34725
+2018,Middle East,Nonscheduled Cargo,34
+2019,Middle East,Scheduled Cargo,32973
+2019,Middle East,Nonscheduled Cargo,261
+2020,Middle East,Scheduled Cargo,29640
+2020,Middle East,Nonscheduled Cargo,286
+2021,Middle East,Scheduled Cargo,36084
+2021,Middle East,Nonscheduled Cargo,228
+2022,Middle East,Scheduled Cargo,31148
+2022,Middle East,Nonscheduled Cargo,784
+2023,Middle East,Scheduled Cargo,33139
+2023,Middle East,Nonscheduled Cargo,315
+2013,North America,Scheduled Cargo,42250
+2013,North America,Nonscheduled Cargo,8884
+2014,North America,Scheduled Cargo,44517
+2014,North America,Nonscheduled Cargo,8117
+2015,North America,Scheduled Cargo,45263
+2015,North America,Nonscheduled Cargo,8216
+2016,North America,Scheduled Cargo,46397
+2016,North America,Nonscheduled Cargo,8651
+2017,North America,Scheduled Cargo,50156
+2017,North America,Nonscheduled Cargo,10080
+2018,North America,Scheduled Cargo,51789
+2018,North America,Nonscheduled Cargo,12368
+2019,North America,Scheduled Cargo,51443
+2019,North America,Nonscheduled Cargo,12890
+2020,North America,Scheduled Cargo,45411
+2020,North America,Nonscheduled Cargo,21501
+2021,North America,Scheduled Cargo,51360
+2021,North America,Nonscheduled Cargo,25641
+2022,North America,Scheduled Cargo,50487
+2022,North America,Nonscheduled Cargo,26068
+2023,North America,Scheduled Cargo,46991
+2023,North America,Nonscheduled Cargo,25110
+2013,Russia & Central Asia,Scheduled Cargo,5271
+2013,Russia & Central Asia,Nonscheduled Cargo,846
+2014,Russia & Central Asia,Scheduled Cargo,5615
+2014,Russia & Central Asia,Nonscheduled Cargo,823
+2015,Russia & Central Asia,Scheduled Cargo,6149
+2015,Russia & Central Asia,Nonscheduled Cargo,810
+2016,Russia & Central Asia,Scheduled Cargo,7994
+2016,Russia & Central Asia,Nonscheduled Cargo,812
+2017,Russia & Central Asia,Scheduled Cargo,9857
+2017,Russia & Central Asia,Nonscheduled Cargo,1070
+2018,Russia & Central Asia,Scheduled Cargo,9710
+2018,Russia & Central Asia,Nonscheduled Cargo,1282
+2019,Russia & Central Asia,Scheduled Cargo,9274
+2019,Russia & Central Asia,Nonscheduled Cargo,993
+2020,Russia & Central Asia,Scheduled Cargo,8415
+2020,Russia & Central Asia,Nonscheduled Cargo,2815
+2021,Russia & Central Asia,Scheduled Cargo,9637
+2021,Russia & Central Asia,Nonscheduled Cargo,4165
+2022,Russia & Central Asia,Scheduled Cargo,6614
+2022,Russia & Central Asia,Nonscheduled Cargo,1487
+2023,Russia & Central Asia,Scheduled Cargo,5756
+2023,Russia & Central Asia,Nonscheduled Cargo,918
+2013,South Asia,Scheduled Cargo,2629
+2013,South Asia,Nonscheduled Cargo,0
+2014,South Asia,Scheduled Cargo,2664
+2014,South Asia,Nonscheduled Cargo,0
+2015,South Asia,Scheduled Cargo,2552
+2015,South Asia,Nonscheduled Cargo,0
+2016,South Asia,Scheduled Cargo,2453
+2016,South Asia,Nonscheduled Cargo,0
+2017,South Asia,Scheduled Cargo,3088
+2017,South Asia,Nonscheduled Cargo,1
+2018,South Asia,Scheduled Cargo,3462
+2018,South Asia,Nonscheduled Cargo,0
+2019,South Asia,Scheduled Cargo,2695
+2019,South Asia,Nonscheduled Cargo,0
+2020,South Asia,Scheduled Cargo,1333
+2020,South Asia,Nonscheduled Cargo,28
+2021,South Asia,Scheduled Cargo,1474
+2021,South Asia,Nonscheduled Cargo,140
+2022,South Asia,Scheduled Cargo,2399
+2022,South Asia,Nonscheduled Cargo,184
+2023,South Asia,Scheduled Cargo,2651
+2023,South Asia,Nonscheduled Cargo,27

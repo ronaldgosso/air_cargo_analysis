@@ -1,0 +1,46 @@
+// 1. Core Volume Measures
+Total_CTK_Millions = SUM(fact_traffic_historical[CTK_Millions])
+
+Scheduled_CTK_Millions = 
+CALCULATE(
+    [Total_CTK_Millions],
+    fact_traffic_historical[Cargo_Type] = "Scheduled Cargo"
+)
+
+Charter_CTK_Millions = 
+CALCULATE(
+    [Total_CTK_Millions],
+    fact_traffic_historical[Cargo_Type] = "Nonscheduled Cargo"
+)
+
+Charter_Traffic_Share_Pct = 
+DIVIDE([Charter_CTK_Millions], [Total_CTK_Millions], 0) * 100
+
+// 2. Growth and Period Comparisons
+Prior_Year_CTK = 
+CALCULATE(
+    [Total_CTK_Millions],
+    SAMEPERIODLASTYEAR(dim_date[Date_Value])
+)
+
+YoY_CTK_Growth_Pct = 
+DIVIDE([Total_CTK_Millions] - [Prior_Year_CTK], [Prior_Year_CTK], 0) * 100
+
+// 3. Trade Lane Forecast Projections
+Projected_2043_Traffic_Billion = SUM(fact_trade_flow_forecast[Traffic_2043_Billion_CTK])
+Base_2023_Traffic_Billion = SUM(fact_trade_flow_forecast[Traffic_2023_Billion_CTK])
+
+Traffic_Expansion_Multiplier = 
+DIVIDE([Projected_2043_Traffic_Billion], [Base_2023_Traffic_Billion], 0)
+
+// 4. Airline Business Model Economics
+Total_Industry_Revenue_Billion = SUM(fact_carrier_revenue_model[Revenue_Billion_USD])
+
+Freighter_Dependent_Revenue_Billion = 
+CALCULATE(
+    [Total_Industry_Revenue_Billion],
+    fact_carrier_revenue_model[Business_Model] IN {"Express Carriers", "Combination Carriers", "All-Cargo Carriers"}
+)
+
+Freighter_Revenue_Share_Pct = 
+DIVIDE([Freighter_Dependent_Revenue_Billion], [Total_Industry_Revenue_Billion], 0) * 100

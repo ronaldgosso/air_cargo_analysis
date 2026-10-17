@@ -1,0 +1,4 @@
+Freighter_Segment,Payload_Tonnes_Range,Typical_Aircraft_Models,Deliveries_2024_2043,Share_of_Deliveries_Pct,Primary_Source_Type
+Standard Body,< 40 Tonnes,Boeing 737 / Airbus A320 / A321,1250,43.9,Passenger Conversions (~70%)
+Medium Widebody,40 - 80 Tonnes,Boeing 767 / Airbus A330,785,27.6,Even Split (Production & Converted)
+Large Widebody,> 80 Tonnes,Boeing 777F / 747-8F / Airbus A350F,810,28.5,New Factory Production

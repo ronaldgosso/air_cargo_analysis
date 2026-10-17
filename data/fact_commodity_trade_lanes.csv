@@ -1,0 +1,49 @@
+Trade_Flow,Origin_Region,Destination_Region,Commodity_Category,Share_Pct
+East Asia - North America,East Asia,North America,Technology & Professional Equipment,26.0
+East Asia - North America,East Asia,North America,Machinery & Electrical Equipment,26.0
+East Asia - North America,East Asia,North America,Documents & Small Packages,16.0
+East Asia - North America,East Asia,North America,Textiles Leather & Apparel,8.0
+East Asia - North America,East Asia,North America,Chemical Products,7.0
+East Asia - North America,East Asia,North America,Other,16.0
+East Asia - North America,North America,East Asia,Machinery & Electrical Equipment,23.0
+East Asia - North America,North America,East Asia,Chemical Products,19.0
+East Asia - North America,North America,East Asia,Perishables,13.0
+East Asia - North America,North America,East Asia,Documents & Small Packages,12.0
+East Asia - North America,North America,East Asia,Technology & Professional Equipment,11.0
+East Asia - North America,North America,East Asia,Other,22.0
+East Asia - Europe,East Asia,Europe,Machinery & Electrical Equipment,43.0
+East Asia - Europe,East Asia,Europe,Technology & Professional Equipment,20.0
+East Asia - Europe,East Asia,Europe,Textiles Leather & Apparel,10.0
+East Asia - Europe,East Asia,Europe,Chemical Products,8.0
+East Asia - Europe,East Asia,Europe,Perishables,4.0
+East Asia - Europe,East Asia,Europe,Other,14.0
+East Asia - Europe,Europe,East Asia,Machinery & Electrical Equipment,34.0
+East Asia - Europe,Europe,East Asia,Perishables,17.0
+East Asia - Europe,Europe,East Asia,Chemical Products,16.0
+East Asia - Europe,Europe,East Asia,Technology & Professional Equipment,9.0
+East Asia - Europe,Europe,East Asia,Textiles Leather & Apparel,7.0
+East Asia - Europe,Europe,East Asia,Other,17.0
+Europe - North America,Europe,North America,Machinery & Electrical Equipment,27.0
+Europe - North America,Europe,North America,Chemical Products,14.0
+Europe - North America,Europe,North America,Documents & Small Packages,12.0
+Europe - North America,Europe,North America,Perishables,10.0
+Europe - North America,Europe,North America,Technology & Professional Equipment,9.0
+Europe - North America,Europe,North America,Other,27.0
+Europe - North America,North America,Europe,Machinery & Electrical Equipment,23.0
+Europe - North America,North America,Europe,Chemical Products,20.0
+Europe - North America,North America,Europe,Technology & Professional Equipment,12.0
+Europe - North America,North America,Europe,Documents & Small Packages,12.0
+Europe - North America,North America,Europe,Metal Products,8.0
+Europe - North America,North America,Europe,Other,25.0
+Latin America - North America,Latin America,North America,Perishables,72.0
+Latin America - North America,Latin America,North America,Machinery & Electrical Equipment,8.0
+Latin America - North America,Latin America,North America,Beverages & Oils,6.0
+Latin America - North America,Latin America,North America,Technology & Professional Equipment,3.0
+Latin America - North America,Latin America,North America,Textiles Leather & Apparel,3.0
+Latin America - North America,Latin America,North America,Other,8.0
+South Asia - Europe,South Asia,Europe,Textiles Leather & Apparel,54.0
+South Asia - Europe,South Asia,Europe,Perishables,13.0
+South Asia - Europe,South Asia,Europe,Machinery & Electrical Equipment,13.0
+South Asia - Europe,South Asia,Europe,Chemical Products,6.0
+South Asia - Europe,South Asia,Europe,Metal Products,4.0
+South Asia - Europe,South Asia,Europe,Other,10.0
