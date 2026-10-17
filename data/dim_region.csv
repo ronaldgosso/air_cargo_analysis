@@ -1,0 +1,9 @@
+Region,Geographic_Tier,Major_Cargo_Gateways
+Africa,Emerging,Addis Ababa (ADD), Nairobi (NBO), Johannesburg (JNB)
+Asia Pacific,Dominant,Hong Kong (HKG), Shanghai (PVG), Incheon (ICN), Tokyo (NRT)
+Europe,Mature,Frankfurt (FRA), Amsterdam (AMS), London Heathrow (LHR), Paris (CDG)
+Latin America,Emerging,Miami (MIA Gateway), Bogota (BOG), Sao Paulo (GRU), Santiago (SCL)
+Middle East,Hub Transit,Dubai (DXB), Doha (DOH), Abu Dhabi (AUH)
+North America,Mature,Memphis (MEM), Anchorage (ANC), Louisville (SDF), Los Angeles (LAX)
+Russia & Central Asia,Transition,Moscow (SVO), Baku (GYD), Almaty (ALA)
+South Asia,High Growth,Delhi (DEL), Mumbai (BOM), Bengaluru (BLR), Dhaka (DAC)
