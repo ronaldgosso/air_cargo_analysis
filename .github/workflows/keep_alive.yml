@@ -1,0 +1,169 @@
+name: Streamlit Keep-Alive & Health Check
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PURPOSE
+# Streamlit Community Cloud (free tier) hibernates apps after 7 days without
+# any traffic. This workflow pings the deployed app twice daily (08:00 & 20:00
+# UTC) to keep it awake and immediately responsive for any visitor.
+#
+# It also validates app.py syntax on every push to main so broken code is
+# caught before Streamlit Cloud attempts to redeploy it.
+#
+# SETUP (one-time):
+#   1. Go to GitHub → Settings → Secrets → Actions
+#   2. Add secret:  STREAMLIT_APP_URL = https://your-app-name.streamlit.app
+#      (Get this URL after deploying at share.streamlit.io)
+# ─────────────────────────────────────────────────────────────────────────────
+
+on:
+  schedule:
+    # Morning ping: 08:00 UTC daily
+    - cron: '0 8 * * *'
+    # Evening ping: 20:00 UTC daily  
+    - cron: '0 20 * * *'
+
+  push:
+    branches: [ main ]
+    paths:
+      - 'app.py'
+      - 'scraper/**'
+      - 'scripts/**'
+      - 'requirements.txt'
+
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'Override app URL for this run (optional)'
+        required: false
+        default: ''
+
+jobs:
+  # ───────────────────────────────────────────────────────────────────────────
+  # JOB 1: Validate app code (runs on every push to main)
+  # ───────────────────────────────────────────────────────────────────────────
+  validate:
+    name: Validate App Syntax & Dependencies
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run App Syntax Validation
+        run: python scripts/ping_app.py --validate-only
+
+      - name: Verify Scraper Module Loads
+        run: python -c "from scraper.cargo_data_scraper import AirCargoWebScraper; print('Scraper module OK')"
+
+      - name: Verify Data Directory Contents
+        run: |
+          echo "Data files present:"
+          ls -lh data/ || echo "data/ directory is empty or missing"
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # JOB 2: Keep-Alive Ping (runs on schedule or manual dispatch)
+  # ───────────────────────────────────────────────────────────────────────────
+  keep_alive:
+    name: Keep-Alive Ping → Streamlit Cloud
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Determine Target URL
+        id: url
+        run: |
+          # Manual dispatch override takes priority; fall back to repo secret
+          OVERRIDE="${{ github.event.inputs.target_url }}"
+          if [ -n "$OVERRIDE" ]; then
+            echo "app_url=$OVERRIDE" >> $GITHUB_OUTPUT
+            echo "Using manual override URL: $OVERRIDE"
+          else
+            echo "app_url=${{ secrets.STREAMLIT_APP_URL }}" >> $GITHUB_OUTPUT
+            echo "Using STREAMLIT_APP_URL secret"
+          fi
+
+      - name: Ping Streamlit App (Keep-Alive)
+        env:
+          STREAMLIT_APP_URL: ${{ steps.url.outputs.app_url }}
+        run: |
+          python scripts/ping_app.py --url "$STREAMLIT_APP_URL"
+
+      - name: Log Ping Result
+        if: always()
+        run: |
+          echo "Keep-alive ping completed at $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+          echo "Next scheduled ping: see cron schedule in this workflow file"
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # JOB 3: Full Health Check (weekly on Mondays + manual dispatch)
+  # Runs the scraper and rebuilds datasets to ensure the data pipeline is live
+  # ───────────────────────────────────────────────────────────────────────────
+  health_check:
+    name: Full Pipeline Health Check (Weekly)
+    runs-on: ubuntu-latest
+    if: |
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'schedule' && startsWith(github.event.schedule, '0 8') && github.run_number % 7 == 0)
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Web Scraper (Refresh Market Data)
+        run: python scraper/cargo_data_scraper.py
+
+      - name: Rebuild Consolidated Master Datasets
+        run: python scripts/consolidate_datasets.py
+
+      - name: Commit Refreshed Data to main
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "No data changes detected. Skipping commit."
+          else
+            git commit -m "chore(data): weekly market data refresh via health check [skip ci]"
+            git push origin main
+          fi
+
+      - name: Final App Ping After Data Refresh
+        env:
+          STREAMLIT_APP_URL: ${{ secrets.STREAMLIT_APP_URL }}
+        run: |
+          if [ -n "$STREAMLIT_APP_URL" ]; then
+            python scripts/ping_app.py --url "$STREAMLIT_APP_URL"
+          else
+            echo "STREAMLIT_APP_URL not set. Skipping final ping."
+          fi
