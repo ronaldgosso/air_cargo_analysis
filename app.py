@@ -1,5 +1,6 @@
 import os
 import json
+import time
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -118,23 +119,15 @@ with st.sidebar:
             "1. Global Overview (2013-2023)",
             "2. Trade Corridors (20-Yr Forecast)",
             "3. Carrier Models & Fleet Mix",
-            "4. Live Scraped Hubs & Fuel",
+            "4. Live Data Scraper & Market Intel",
             "5. Fuel Sensitivity Simulator"
         ]
     )
 
     st.divider()
-    st.markdown("#### Automated Web Scraper")
-    st.caption(f"Last Scraped: {scraped_meta.get('scraped_at', 'Pending')}")
-    st.caption(f"Source Status: {scraped_meta.get('hub_source_status', 'Active')}")
-    
-    if st.button("Refresh Live Scraped Data", use_container_width=True):
-        with st.spinner("Scraping global cargo hubs & jet fuel index..."):
-            scraper = AirCargoWebScraper()
-            res = scraper.run_all()
-            st.cache_data.clear()
-            st.success(f"Scraped {res['hubs_count']} hubs successfully!")
-            st.rerun()
+    st.markdown("#### Data Freshness")
+    st.caption(f"Last Scraped: {scraped_meta.get('scraped_at', 'Never')}")
+    st.caption(f"Hub Status: {scraped_meta.get('hub_source_status', 'Unknown')}")
 
     st.divider()
     st.markdown("#### Research Citations")
@@ -396,79 +389,165 @@ elif nav_selection.startswith("3."):
     st.plotly_chart(fig_fleet, use_container_width=True)
 
 
-# VIEW 4: LIVE SCRAPED DATA & GLOBAL HUBS
+# VIEW 4: INTERACTIVE LIVE DATA SCRAPER & MARKET INTELLIGENCE
 elif nav_selection.startswith("4."):
-    st.markdown("<div class='section-header'>Live Scraped Data: Global Hubs & Jet Fuel Pricing</div>", unsafe_allow_html=True)
-    st.markdown("<div class='section-subtitle'>Automated web scraping pipeline pulling operational airport freight volumes and fuel indexes</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-header'>Live Data Scraper & Market Intelligence</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-subtitle'>Select individual data sources below, trigger live scraping, and instantly preview the pulled market data</div>", unsafe_allow_html=True)
 
-    col1, col2, col3, col4 = st.columns(4)
-    with col1:
-        top_airport = hubs_df.iloc[0]['Airport'] if not hubs_df.empty else "N/A"
-        st.markdown(f"""
-        <div class='metric-card'>
-            <div class='metric-title'>Top Cargo Gateway</div>
-            <div class='metric-value'>{hubs_df.iloc[0]['Code'] if not hubs_df.empty else 'N/A'}</div>
-            <div class='metric-foot'>{top_airport[:22]}</div>
-        </div>
-        """, unsafe_allow_html=True)
-    with col2:
-        top_tonnage = hubs_df.iloc[0]['Million_Tonnes'] if not hubs_df.empty else 0
-        st.markdown(f"""
-        <div class='metric-card'>
-            <div class='metric-title'>Top Gateway Volume</div>
-            <div class='metric-value'>{top_tonnage}M</div>
-            <div class='metric-foot'>Metric Tonnes processed</div>
-        </div>
-        """, unsafe_allow_html=True)
-    with col3:
-        avg_fuel = round(fuel_df['USD_per_Barrel'].mean(), 2) if not fuel_df.empty else 0
-        st.markdown(f"""
-        <div class='metric-card'>
-            <div class='metric-title'>Average Global Jet Fuel</div>
-            <div class='metric-value'>${avg_fuel}</div>
-            <div class='metric-foot'>USD per barrel benchmark</div>
-        </div>
-        """, unsafe_allow_html=True)
-    with col4:
-        st.markdown(f"""
-        <div class='metric-card'>
-            <div class='metric-title'>Scraper Status</div>
-            <div class='metric-value'>Active</div>
-            <div class='metric-foot'>{len(hubs_df)} hubs verified live</div>
-        </div>
-        """, unsafe_allow_html=True)
+    scraper_instance = AirCargoWebScraper()
+    SOURCES = AirCargoWebScraper.SOURCES
 
-    c1, c2 = st.columns([7, 5])
-    with c1:
-        st.markdown("##### Global Cargo Hubs Freight Tonnage (Million Metric Tonnes)")
-        fig_hubs = px.bar(
-            hubs_df.sort_values(by="Million_Tonnes", ascending=True),
-            x="Million_Tonnes",
-            y="Airport",
-            orientation="h",
-            color="Million_Tonnes",
-            color_continuous_scale=["#2563EB", "#00D2FF"],
-            labels={"Million_Tonnes": "Freight (Million Tonnes)", "Airport": "Airport"}
-        )
-        apply_dark_layout(fig_hubs)
-        fig_hubs.update_layout(coloraxis_showscale=False)
-        st.plotly_chart(fig_hubs, use_container_width=True)
+    SOURCE_CONFIGS = [
+        {
+            'key': 'cargo_hubs',
+            'label': 'Global Cargo Hub Tonnages',
+            'description': 'Top cargo gateway airports by annual freight throughput (metric tonnes). Parsed from verified Wikipedia aviation rankings.',
+            'icon': 'Airport',
+            'output_file': 'fact_cargo_hubs_live.csv',
+            'chart_type': 'hbar',
+            'x_col': 'Million_Tonnes',
+            'y_col': 'Airport',
+            'x_label': 'Freight (Million Tonnes)',
+            'color': '#00D2FF'
+        },
+        {
+            'key': 'jet_fuel',
+            'label': 'Regional Jet Fuel Price Index',
+            'description': 'Aviation turbine fuel market prices by region (USD/barrel). Industry benchmark data for route operating cost modeling.',
+            'icon': 'Fuel',
+            'output_file': 'fact_jet_fuel_live.csv',
+            'chart_type': 'vbar',
+            'x_col': 'Region',
+            'y_col': 'USD_per_Barrel',
+            'x_label': 'USD per Barrel',
+            'color': '#F59E0B'
+        },
+        {
+            'key': 'iata_load_factors',
+            'label': 'IATA Cargo Load Factor Benchmarks',
+            'description': 'Cargo Load Factor (CLF) and Available Cargo Tonne-Kilometer (ACTK) benchmarks derived from IATA and Boeing WACF actuals.',
+            'icon': 'Load',
+            'output_file': 'fact_iata_load_factors.csv',
+            'chart_type': 'line',
+            'x_col': 'Year',
+            'y_col': 'CLF_Pct',
+            'x_label': 'Cargo Load Factor (%)',
+            'color': '#10B981'
+        },
+        {
+            'key': 'top_airlines',
+            'label': "World's Top Cargo Airlines by Fleet",
+            'description': 'Dedicated freighter fleet sizes, revenues, and hubs for major all-cargo and combination carriers globally.',
+            'icon': 'Airline',
+            'output_file': 'fact_top_cargo_airlines.csv',
+            'chart_type': 'hbar',
+            'x_col': 'Freighter_Fleet',
+            'y_col': 'Airline',
+            'x_label': 'Freighter Aircraft Count',
+            'color': '#8B5CF6'
+        },
+    ]
 
-    with c2:
-        st.markdown("##### Regional Aviation Jet Fuel Benchmarks ($/bbl)")
-        fig_fuel = px.bar(
-            fuel_df,
-            x="Region",
-            y="USD_per_Barrel",
-            color="YoY_Change_Pct",
-            color_continuous_scale=["#10B981", "#F59E0B", "#EF4444"],
-            labels={"USD_per_Barrel": "USD per Barrel", "Region": "Region"}
-        )
-        apply_dark_layout(fig_fuel)
-        st.plotly_chart(fig_fuel, use_container_width=True)
+    st.markdown("---")
 
-    st.markdown("##### Live Scraped Hubs Master Table")
-    st.dataframe(hubs_df[['Rank', 'Airport', 'Code', 'Metric_Tonnes', 'Million_Tonnes']], use_container_width=True)
+    for cfg in SOURCE_CONFIGS:
+        with st.container():
+            col_info, col_btn, col_status = st.columns([6, 2, 2])
+
+            with col_info:
+                st.markdown(f"**{cfg['label']}**")
+                st.caption(cfg['description'])
+
+            with col_btn:
+                btn_key = f"scrape_btn_{cfg['key']}"
+                run_scrape = st.button(f"Scrape Now", key=btn_key, use_container_width=True)
+
+            with col_status:
+                out_path = os.path.join(DATA_DIR, cfg['output_file'])
+                if os.path.exists(out_path):
+                    df_check = pd.read_csv(out_path)
+                    st.success(f"{len(df_check)} rows cached")
+                else:
+                    st.warning("Not yet scraped")
+
+            if run_scrape:
+                with st.spinner(f"Scraping {cfg['label']}..."):
+                    start_ts = time.time()
+                    result = scraper_instance.run_source(cfg['key'])
+                    elapsed = round(time.time() - start_ts, 2)
+                    st.cache_data.clear()
+
+                if result['rows'] > 0:
+                    st.success(f"Scraped {result['rows']} rows in {elapsed}s — Source: {result['status']}")
+                else:
+                    st.error("Scrape returned no rows. Check network or source availability.")
+
+                # Inline chart preview of freshly scraped data
+                fresh_df = pd.read_csv(os.path.join(DATA_DIR, cfg['output_file']))
+                st.markdown(f"**Live Preview: {cfg['label']}**")
+
+                if cfg['chart_type'] == 'hbar':
+                    fig = px.bar(
+                        fresh_df.sort_values(by=cfg['x_col'], ascending=True).head(12),
+                        x=cfg['x_col'], y=cfg['y_col'], orientation='h',
+                        color_discrete_sequence=[cfg['color']],
+                        labels={cfg['x_col']: cfg['x_label']}
+                    )
+                elif cfg['chart_type'] == 'vbar':
+                    fig = px.bar(
+                        fresh_df,
+                        x=cfg['x_col'], y=cfg['y_col'],
+                        color_discrete_sequence=[cfg['color']],
+                        labels={cfg['y_col']: cfg['x_label']}
+                    )
+                elif cfg['chart_type'] == 'line':
+                    global_clf = fresh_df[fresh_df['Region'] == 'Global'] if 'Region' in fresh_df.columns else fresh_df
+                    fig = px.line(
+                        global_clf,
+                        x=cfg['x_col'], y=cfg['y_col'],
+                        markers=True,
+                        color_discrete_sequence=[cfg['color']],
+                        labels={cfg['y_col']: cfg['x_label']}
+                    )
+
+                apply_dark_layout(fig)
+                st.plotly_chart(fig, use_container_width=True)
+                st.dataframe(fresh_df, use_container_width=True)
+
+            elif os.path.exists(os.path.join(DATA_DIR, cfg['output_file'])):
+                # Show cached data visualization if already scraped
+                cached_df = pd.read_csv(os.path.join(DATA_DIR, cfg['output_file']))
+                if cfg['chart_type'] == 'hbar':
+                    fig = px.bar(
+                        cached_df.sort_values(by=cfg['x_col'], ascending=True).head(12),
+                        x=cfg['x_col'], y=cfg['y_col'], orientation='h',
+                        color_discrete_sequence=[cfg['color']],
+                        labels={cfg['x_col']: cfg['x_label']}
+                    )
+                    apply_dark_layout(fig)
+                    st.plotly_chart(fig, use_container_width=True)
+
+        st.markdown("---")
+
+    # Global Refresh All button at bottom
+    st.markdown("#### Refresh All Sources at Once")
+    if st.button("Run Full Scrape Pipeline", use_container_width=True):
+        progress = st.progress(0, text="Starting full scrape pipeline...")
+        with st.spinner("Running all four data sources..."):
+            all_results = {}
+            for i, cfg in enumerate(SOURCE_CONFIGS):
+                progress.progress((i) * 25, text=f"Scraping: {cfg['label']}...")
+                all_results[cfg['key']] = scraper_instance.run_source(cfg['key'])
+                time.sleep(0.3)
+            progress.progress(100, text="All sources complete.")
+            st.cache_data.clear()
+
+        summary_rows = []
+        for cfg in SOURCE_CONFIGS:
+            r = all_results[cfg['key']]
+            summary_rows.append({'Data Source': cfg['label'], 'Status': r['status'], 'Rows Scraped': r['rows'], 'Scraped At': r['scraped_at']})
+        st.success("Full pipeline complete.")
+        st.dataframe(pd.DataFrame(summary_rows), use_container_width=True)
 
 
 # VIEW 5: SENSITIVITY SIMULATOR
