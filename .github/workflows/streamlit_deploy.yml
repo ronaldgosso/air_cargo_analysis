@@ -1,0 +1,60 @@
+name: Streamlit CI/CD and Automated Data Sync
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # Runs weekly on Monday at 06:00 UTC to refresh scraped market data
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Execute Live Cargo Web Scraper
+        run: |
+          python scraper/cargo_data_scraper.py
+
+      - name: Rebuild Consolidated Master Datasets
+        run: |
+          python scripts/consolidate_datasets.py
+
+      - name: Validate Streamlit Application
+        run: |
+          python -c "import app; print('Streamlit application syntax and data pipelines validated successfully')"
+
+      - name: Commit and Push Updated Scraped Data (Scheduled / Dispatch Runs)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "No data changes detected. Skipping commit."
+          else
+            git commit -m "chore(data): automated weekly market data refresh [skip ci]"
+            git push origin main
+          fi
