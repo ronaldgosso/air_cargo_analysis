@@ -17,10 +17,12 @@ name: Streamlit Keep-Alive & Health Check
 
 on:
   schedule:
-    # Morning ping: 08:00 UTC daily
+    # Morning ping: 08:00 UTC daily (all days)
     - cron: '0 8 * * *'
-    # Evening ping: 20:00 UTC daily  
+    # Evening ping: 20:00 UTC daily (all days)
     - cron: '0 20 * * *'
+    # Weekly full health check: every Monday at 06:00 UTC
+    - cron: '0 6 * * 1'
 
   push:
     branches: [ main ]
@@ -123,9 +125,9 @@ jobs:
   health_check:
     name: Full Pipeline Health Check (Weekly)
     runs-on: ubuntu-latest
-    if: |
+    if: >
       github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'schedule' && startsWith(github.event.schedule, '0 8') && github.run_number % 7 == 0)
+      github.event.schedule == '0 6 * * 1'
 
     steps:
       - name: Checkout Repository
