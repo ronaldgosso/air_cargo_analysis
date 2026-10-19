@@ -1,7 +1,7 @@
 {
-  "scraped_at": "2026-10-18 02:12:03",
+  "scraped_at": "2026-10-19 12:26:53",
   "hub_source_status": "live_scrape",
-  "total_hubs_scraped": 9,
+  "total_hubs_scraped": 10,
   "global_top_hub": "Hong Kong International Airport",
   "hubs": [
     {
@@ -84,6 +84,15 @@
       "Million_Tonnes": 2.5,
       "Lat": 25.079,
       "Lon": 121.234
+    },
+    {
+      "Rank": 10,
+      "Airport": "Guangzhou Baiyun International Airport",
+      "Code": "CAN",
+      "Metric_Tonnes": 2439248,
+      "Million_Tonnes": 2.44,
+      "Lat": 23.392,
+      "Lon": 113.299
     }
   ],
   "regional_jet_fuel": [
@@ -92,42 +101,48 @@
       "USD_per_Barrel": 98.4,
       "Cents_per_Gallon": 234.3,
       "MoM_Change_Pct": -1.8,
-      "YoY_Change_Pct": -8.4
+      "YoY_Change_Pct": -8.4,
+      "Cost_Per_Flight_Hr_USD": 12240
     },
     {
       "Region": "Europe & CIS",
       "USD_per_Barrel": 102.15,
       "Cents_per_Gallon": 243.2,
       "MoM_Change_Pct": 0.4,
-      "YoY_Change_Pct": -6.1
+      "YoY_Change_Pct": -6.1,
+      "Cost_Per_Flight_Hr_USD": 12708
     },
     {
       "Region": "North America",
       "USD_per_Barrel": 96.8,
       "Cents_per_Gallon": 230.5,
       "MoM_Change_Pct": -2.1,
-      "YoY_Change_Pct": -9.2
+      "YoY_Change_Pct": -9.2,
+      "Cost_Per_Flight_Hr_USD": 12038
     },
     {
       "Region": "Middle East",
       "USD_per_Barrel": 95.2,
       "Cents_per_Gallon": 226.7,
       "MoM_Change_Pct": -1.4,
-      "YoY_Change_Pct": -7.8
+      "YoY_Change_Pct": -7.8,
+      "Cost_Per_Flight_Hr_USD": 11840
     },
     {
       "Region": "Latin America",
       "USD_per_Barrel": 104.5,
       "Cents_per_Gallon": 248.8,
       "MoM_Change_Pct": 1.2,
-      "YoY_Change_Pct": -4.5
+      "YoY_Change_Pct": -4.5,
+      "Cost_Per_Flight_Hr_USD": 13000
     },
     {
       "Region": "Africa",
       "USD_per_Barrel": 105.8,
       "Cents_per_Gallon": 251.9,
       "MoM_Change_Pct": 0.8,
-      "YoY_Change_Pct": -3.9
+      "YoY_Change_Pct": -3.9,
+      "Cost_Per_Flight_Hr_USD": 13162
     }
   ]
 }

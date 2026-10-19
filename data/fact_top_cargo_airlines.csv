@@ -1,0 +1,11 @@
+Rank,Airline,IATA,Country,Business_Model,Freighter_Fleet,Revenue_Billion_USD,Primary_Hub
+1,FedEx Express,FX,United States,Express Carrier,677,87.7,MEM
+2,UPS Airlines,UP,United States,Express Carrier,585,91.1,SDF
+3,Qatar Airways Cargo,QR,Qatar,Combination Carrier,28,4.8,DOH
+4,Emirates SkyCargo,EK,UAE,Combination Carrier,11,4.5,DXB
+5,Cathay Pacific Cargo,CX,Hong Kong,Combination Carrier,21,4.2,HKG
+6,Korean Air Cargo,KE,South Korea,Combination Carrier,23,3.9,ICN
+7,Lufthansa Cargo,LH,Germany,Combination Carrier,19,3.8,FRA
+8,China Airlines Cargo,CI,Taiwan,Combination Carrier,19,3.4,TPE
+9,Air China Cargo,CA,China,Combination Carrier,13,3.1,PVG
+10,Amazon Air,ZL,United States,Express Carrier,93,2.8,CVG
