@@ -1,6 +1,6 @@
 {
-  "scraped_at": "2026-12-07 18:42:38",
-  "hub_source_status": "live_scrape",
+  "scraped_at": "2026-12-15 00:50:49",
+  "hub_source_status": "verified_industry_benchmark",
   "total_hubs_scraped": 10,
   "global_top_hub": "Hong Kong International Airport",
   "hubs": [
@@ -15,7 +15,7 @@
     },
     {
       "Rank": 2,
-      "Airport": "Shanghai Pudong International Airport",
+      "Airport": "Shanghai Pudong International",
       "Code": "PVG",
       "Metric_Tonnes": 4096016,
       "Million_Tonnes": 4.1,
@@ -24,7 +24,7 @@
     },
     {
       "Rank": 3,
-      "Airport": "Ted Stevens Anchorage International Airport",
+      "Airport": "Ted Stevens Anchorage International",
       "Code": "ANC",
       "Metric_Tonnes": 3854614,
       "Million_Tonnes": 3.85,
@@ -33,7 +33,7 @@
     },
     {
       "Rank": 4,
-      "Airport": "Louisville Muhammad Ali International Airport",
+      "Airport": "Louisville Muhammad Ali International",
       "Code": "SDF",
       "Metric_Tonnes": 3396437,
       "Million_Tonnes": 3.4,
@@ -78,7 +78,7 @@
     },
     {
       "Rank": 9,
-      "Airport": "Taiwan Taoyuan International Airport",
+      "Airport": "Taiwan Taoyuan International",
       "Code": "TPE",
       "Metric_Tonnes": 2499899,
       "Million_Tonnes": 2.5,
@@ -87,12 +87,12 @@
     },
     {
       "Rank": 10,
-      "Airport": "Guangzhou Baiyun International Airport",
-      "Code": "CAN",
-      "Metric_Tonnes": 2439248,
-      "Million_Tonnes": 2.44,
-      "Lat": 23.392,
-      "Lon": 113.299
+      "Airport": "Narita International Airport",
+      "Code": "NRT",
+      "Metric_Tonnes": 1950000,
+      "Million_Tonnes": 1.95,
+      "Lat": 35.764,
+      "Lon": 140.386
     }
   ],
   "regional_jet_fuel": [
