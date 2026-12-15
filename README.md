@@ -7,7 +7,7 @@ An enterprise business intelligence and decision-support suite analyzing global 
 ## Architecture and Components
 
 ```
-powerBI/
+air_cargo_analysis/
 ├── .github/
 │   └── workflows/
 │       └── streamlit_deploy.yml         # CI/CD and scheduled data refresh automation
@@ -53,7 +53,7 @@ The GitHub Actions workflow (.github/workflows/streamlit_deploy.yml):
 ## Quick Start (Local)
 
 1. Clone the repository:
-   git clone git@github.com:ronaldgosso/powerBI.git
+   git clone git@github.com:ronaldgosso/air_cargo_analysis.git
 2. Install dependencies:
    pip install -r requirements.txt
 3. Run the application:
